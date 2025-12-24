@@ -12,8 +12,8 @@ export const INVITATION_CONFIG = {
   venueDetails: "קבלת פנים - 15:00", // פרטים נוספים + שעת התחלה
   
   venueCoords: { // נקודות ציון ברירת מחדל (קריטי ל-Waze)
-    lat: null, 
-    lng: null, 
+    lat: 32.66813981728459, 
+    lng: 35.24358878841101,
   },
 
   colors: {
