@@ -58,11 +58,11 @@ return (
 <div
   className="min-h-screen"
   style={{
-    backgroundImage: `linear-gradient(135deg, ${INVITATION_CONFIG.colors.backgroundGradient.to} 0%,  ${INVITATION_CONFIG.colors.backgroundGradient.to} 15%,  ${INVITATION_CONFIG.colors.backgroundGradient.from} 200%)`
+    backgroundImage: `linear-gradient(135deg, ${INVITATION_CONFIG.colors.backgroundGradient.to} 0%,  ${INVITATION_CONFIG.colors.backgroundGradient.to} 40%,  ${INVITATION_CONFIG.colors.backgroundGradient.from} 150%)`
   }}
 >
-  <div className="max-w-2xl mx-auto">
-    <div className="relative">
+<div className="max-w-2xl mx-auto shadow-2xl">    
+  <div className="relative">
       {isClient && showConfetti && (
         <>
           {/* קונפטי רגיל למסכים גדולים - מוסתר במובייל */}
@@ -134,40 +134,79 @@ return (
     {/* ===== Content Section ===== */}
     <div className="py-8 md:py-16 px-4 md:px-8 bg-white/80 backdrop-blur-md shadow-xl rounded-b-3xl">
 
-      <div className="text-center mb-8 md:mb-12" dir="rtl" style={{ fontFamily: 'Heebo, sans-serif' }}>
-        <p
-          className="text-lg md:text-xl font-bold mb-2 md:mb-4 tracking-wide"
-          style={{ color: INVITATION_CONFIG.colors.primary }}
-        >
-          {INVITATION_CONFIG.messages.mainHeader}
-        </p>
+<div
+  className="text-center mb-4 md:mb-6"
+  dir="rtl"
+  style={{ fontFamily: 'Varela Round, sans-serif' }}
+>
+  {/* כותרת ראשית - בינוני (מוקטן מעט) */}
+  <p
+    className="text-lg md:text-xl font-extrabold mb-2 md:mb-3 tracking-wide"
+    style={{ color: INVITATION_CONFIG.colors.primary }}
+  >
+    {INVITATION_CONFIG.messages.mainHeader}
+  </p>
 
-        <div className="mt-4 md:mt-8 space-y-1 md:space-y-2" style={{ color: INVITATION_CONFIG.colors.primary }}>
-          <p className="font-bold text-2xl md:text-4xl" style={{ fontFamily: 'Varela Round, sans-serif' }}>
-            {INVITATION_CONFIG.eventDay} - {INVITATION_CONFIG.eventDateHebrew}
-          </p>
-          <p className="text-xl md:text-4xl text-gray-600">{INVITATION_CONFIG.eventDateGregorian}</p>     
-          <p className="font-bold mt-2 md:mt-4 text-lg md:text-2xl ">{INVITATION_CONFIG.venueName}</p>
+  {/* תאריך ומקום */}
+  <div
+    className="mt-3 md:mt-4 space-y-1 md:space-y-2"
+    style={{ color: INVITATION_CONFIG.colors.primary }}
+  >
+    {/* תאריך עברי - גדול יחסי */}
+    <p className="font-extrabold text-2xl md:text-2xl">
+      {INVITATION_CONFIG.eventDay} - {INVITATION_CONFIG.eventDateHebrew}
+    </p>
 
-          <div className="flex items-center justify-center gap-2 md:gap-3 mt-1 md:mt-2 text-gray-600">
-            <FiMapPin
-              className="w-4 h-4 md:w-5 md:h-5 flex-shrink-0"
-              style={{ color: INVITATION_CONFIG.colors.primary }}
-              aria-hidden="true"
-            />
-            <p className="text-lg md:text-lg text-right">{INVITATION_CONFIG.venueAddress}</p>
-          </div>
+    {/* תאריך לועזי - קטן מוגדל קלות */}
+    <p className="text-base md:text-lg text-gray-700">
+      {INVITATION_CONFIG.eventDateGregorian}
+    </p>
 
-          <p className="mt-2 md:mt-3 text-lg md:text-xl text-gray-700">{INVITATION_CONFIG.venueDetails}</p>
-        </div>
+    {/* שם המקום - קטן מוגדל קלות */}
+    <p className="font-bold mt-1 md:mt-2 text-base md:text-lg">
+      {INVITATION_CONFIG.venueName}
+    </p>
 
-        <p className="mt-6 md:mt-10 text-lg md:text-2xl font-semibold" style={{ color: INVITATION_CONFIG.colors.secondary }}>
-          {INVITATION_CONFIG.messages.closing}
-        </p>
-        <p className="font-semibold text-3xl md:text-4xl mt-2" style={{ color: INVITATION_CONFIG.colors.primary }}>
-          {INVITATION_CONFIG.familyNames}
-        </p>
-      </div>
+    {/* כתובת - קטן מוגדל */}
+    <div className="flex items-center justify-center gap-1.5 md:gap-2 mt-1 text-gray-700">
+      <FiMapPin
+        className="w-4 h-4 md:w-4.5 md:h-4.5 flex-shrink-0"
+        style={{ color: INVITATION_CONFIG.colors.primary }}
+        aria-hidden="true"
+      />
+      <p className="text-base md:text-lg text-right">{INVITATION_CONFIG.venueAddress}</p>
+    </div>
+
+    {/* שעה - קטן מוגדל */}
+    <p className="mt-1 text-base md:text-lg text-gray-700">
+      {INVITATION_CONFIG.venueDetails}
+    </p>
+  </div>
+
+  {/* טקסט סיום - בינוני מוקטן */}
+  <p
+    className="mt-4 md:mt-6 text-lg md:text-xl font-semibold"
+    style={{ color: INVITATION_CONFIG.colors.secondary }}
+  >
+    {INVITATION_CONFIG.messages.closing}
+  </p>
+
+  {/* שמות ההורים - בינוני מוקטן */}
+  <p
+    className="font-semibold text-lg md:text-xl mt-1 md:mt-2"
+    style={{ color: INVITATION_CONFIG.colors.primary }}
+  >
+    {INVITATION_CONFIG.familyNames}
+  </p>
+</div>
+
+
+
+
+
+
+
+
 
       {/* Action bar: Google Calendar + Waze */}
       <div className="mt-6 md:mt-8 mb-10 flex flex-row flex-wrap items-center justify-center gap-2 md:gap-3">  

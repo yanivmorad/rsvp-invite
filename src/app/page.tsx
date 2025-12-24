@@ -2,7 +2,10 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { INVITATION_CONFIG } from './config';
 import { Lock, Calendar, Users, CheckCircle, AlertCircle, Eye, EyeOff } from 'lucide-react';
+
+import { i } from 'framer-motion/client';
 
 export default function Home() {
   const [dashboardToken, setDashboardToken] = useState('');
@@ -52,8 +55,9 @@ export default function Home() {
             <Calendar className="w-10 h-10 text-white" />
           </div>
           <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-white via-blue-100 to-purple-100 bg-clip-text text-transparent">
-            מערכת הזמנות לאירועים
-          </h1>
+{
+  INVITATION_CONFIG.eventSubject
+}          </h1>
           <p className="text-xl text-white/80 max-w-2xl mx-auto leading-relaxed">
             ניהול מתקדם של אירועים והזמנות עם ממשק חכם ואינטואיטיבי
           </p>
@@ -151,7 +155,7 @@ export default function Home() {
               className="w-full bg-gradient-to-r from-pink-600 to-orange-600 hover:from-pink-700 hover:to-orange-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2 shadow-lg"
             >
               <Users className="w-5 h-5" />
-              שלח הזמנה חדשה
+              צפה בהזמנה
             </button>
           </div>
         </div>
